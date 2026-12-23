@@ -1,17 +1,33 @@
-import { Outlet } from 'react-router';
-import ModernSidebar from '../components/ModernSidebar';
+import { useEffect } from 'react';
+import { Outlet, useLocation } from 'react-router';
 import { Toaster } from 'sonner';
+import { WorkspaceProvider } from '../../context/WorkspaceContext.tsx';
+import Navbar from '../components/Navbar.tsx';
+import Footer from '../components/Footer.tsx';
+import CommandPalette from '../components/CommandPalette.tsx';
+import ProjectDrawer from '../components/ProjectDrawer.tsx';
+import CertificateModal from '../components/CertificateModal.tsx';
 
 export default function Root() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname]);
+
   return (
-    <div className="flex min-h-screen bg-background text-foreground">
-      <ModernSidebar />
-      <div className="flex-1 lg:ml-80 overflow-x-hidden min-h-screen">
-        <main className="w-full h-full">
+    <WorkspaceProvider>
+      <div className="flex min-h-screen flex-col bg-background text-foreground">
+        <Navbar />
+        <main className="flex-1">
           <Outlet />
         </main>
+        <Footer />
+        <CommandPalette />
+        <ProjectDrawer />
+        <CertificateModal />
+        <Toaster position="bottom-right" richColors />
       </div>
-      <Toaster position="top-center" richColors />
-    </div>
+    </WorkspaceProvider>
   );
 }
