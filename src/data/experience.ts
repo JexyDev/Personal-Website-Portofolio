@@ -21,8 +21,8 @@ export const EXPERIENCES: ExperienceItem[] = [
     metrics: [
       { label: 'Durasi', value: '6 bulan' },
       { label: 'Tabel database', value: '83 tabel' },
-      { label: 'Perubahan kode', value: '1.371+' },
-      { label: 'Endpoint API', value: '727' },
+      { label: 'Perubahan kode', value: '1.374' },
+      { label: 'Definisi rute', value: '662' },
     ],
     stack: [
       'TypeScript',

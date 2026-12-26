@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Briefcase, Database, FolderGit2, GitCommitHorizontal } from 'lucide-react';
-import { PROOF_STATS, type HighlightStat } from '../../data/profile.ts';
+import type { HighlightStat } from '../../data/profile.ts';
 import { useWorkspace } from '../../context/WorkspaceContext.tsx';
+import { usePortfolioData } from '../../lib/usePortfolioData.ts';
 import SpotlightCard from './SpotlightCard.tsx';
 import { cn } from '../../lib/utils.ts';
 
@@ -14,16 +15,17 @@ const ICON_MAP: Record<string, typeof Briefcase> = {
   projects: FolderGit2,
 };
 
-function formatStatNumber(value: number, suffix = ''): string {
-  return `${new Intl.NumberFormat('id-ID').format(value)}${suffix}`;
+function formatStatNumber(value: number, lang: 'id' | 'en', suffix = ''): string {
+  return `${new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'id-ID').format(value)}${suffix}`;
 }
 
 export default function HighlightStats() {
   const navigate = useNavigate();
   const { openProjectById } = useWorkspace();
-  const [selectedId, setSelectedId] = useState<string>(PROOF_STATS[0]?.id ?? 'pkl');
+  const { lang, proofStats, ui } = usePortfolioData();
+  const [selectedId, setSelectedId] = useState<string>(proofStats[0]?.id ?? 'pkl');
 
-  const selected = PROOF_STATS.find((item) => item.id === selectedId) ?? PROOF_STATS[0];
+  const selected = proofStats.find((item) => item.id === selectedId) ?? proofStats[0];
 
   const handleAction = (stat: HighlightStat) => {
     if (stat.actionKind === 'route') {
@@ -36,12 +38,12 @@ export default function HighlightStats() {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-[11px] tracking-wider text-dim">01 / RINGKASAN SINGKAT</p>
-        <p className="text-[11px] text-dim">Pilih kartu untuk melihat konteksnya</p>
+        <p className="font-mono text-[11px] tracking-wider text-dim">{ui.home.statsTag}</p>
+        <p className="text-[11px] text-dim">{ui.home.statsHint}</p>
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {PROOF_STATS.map((stat) => {
+        {proofStats.map((stat) => {
           const Icon = ICON_MAP[stat.id] ?? Briefcase;
           const active = stat.id === selected.id;
           return (
@@ -70,7 +72,7 @@ export default function HighlightStats() {
 
               <p className="mt-3 flex items-baseline gap-1.5">
                 <span className="font-mono text-2xl font-semibold tracking-tight text-foreground">
-                  {formatStatNumber(stat.target, stat.suffix)}
+                  {formatStatNumber(stat.target, lang, stat.suffix)}
                 </span>
                 {stat.unit && (
                   <span className="text-xs font-medium text-muted-foreground">{stat.unit}</span>

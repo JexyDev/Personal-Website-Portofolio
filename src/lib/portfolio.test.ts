@@ -5,6 +5,14 @@ import path from 'node:path';
 import { PROJECTS } from '../data/projects.ts';
 import { CERTIFICATES } from '../data/certificates.ts';
 import { PROFILE } from '../data/profile.ts';
+import { EXPERIENCES } from '../data/experience.ts';
+import { SKILL_DOMAINS } from '../data/skills.ts';
+import {
+  CERTIFICATES_EN,
+  EXPERIENCES_EN,
+  PROJECTS_EN,
+  SKILL_DOMAINS_EN,
+} from '../data/en.ts';
 import { validateContactForm } from './validation.ts';
 
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
@@ -72,5 +80,20 @@ test('no stale low-res or unused duplicate asset files remain in public/projects
   const files = readdirSync(PROJECTS_DIR);
   for (const forbidden of ['SertiP.jpeg', 'Jeremy_nametag.jpg', 'profile.png', 'profile-desk.jpg']) {
     assert.ok(!files.includes(forbidden), `Forbidden stale asset still present: ${forbidden}`);
+  }
+});
+
+test('all projects, experiences, certificates, and skills have English translations', () => {
+  for (const p of PROJECTS) {
+    assert.ok(PROJECTS_EN[p.id], `Missing English translation for project: ${p.id}`);
+  }
+  for (const e of EXPERIENCES) {
+    assert.ok(EXPERIENCES_EN[e.id], `Missing English translation for experience: ${e.id}`);
+  }
+  for (const c of CERTIFICATES) {
+    assert.ok(CERTIFICATES_EN[c.id], `Missing English translation for certificate: ${c.id}`);
+  }
+  for (const s of SKILL_DOMAINS) {
+    assert.ok(SKILL_DOMAINS_EN[s.id], `Missing English translation for skill domain: ${s.id}`);
   }
 });

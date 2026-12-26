@@ -3,25 +3,26 @@ import { Link, useLocation } from 'react-router';
 import { useTheme } from 'next-themes';
 import { AnimatePresence, motion } from 'motion/react';
 import { FileText, Menu, Moon, Search, Sun, X } from 'lucide-react';
-import { PROFILE } from '../../data/profile.ts';
 import { useWorkspace } from '../../context/WorkspaceContext.tsx';
+import { usePortfolioData } from '../../lib/usePortfolioData.ts';
 import { cn } from '../../lib/utils.ts';
-
-const NAV_ITEMS = [
-  { label: 'Beranda', path: '/' },
-  { label: 'Pengalaman', path: '/experience' },
-  { label: 'Proyek', path: '/projects' },
-  { label: 'Sertifikat', path: '/certificates' },
-  { label: 'Tentang', path: '/about' },
-  { label: 'Kontak', path: '/contact' },
-] as const;
 
 export default function Navbar() {
   const location = useLocation();
   const { resolvedTheme, setTheme } = useTheme();
   const { togglePalette } = useWorkspace();
+  const { lang, toggleLang, profile, ui } = usePortfolioData();
   const [mounted, setMounted] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+
+  const navItems = [
+    { label: ui.nav.home, path: '/' },
+    { label: ui.nav.experience, path: '/experience' },
+    { label: ui.nav.projects, path: '/projects' },
+    { label: ui.nav.certificates, path: '/certificates' },
+    { label: ui.nav.about, path: '/about' },
+    { label: ui.nav.contact, path: '/contact' },
+  ] as const;
 
   useEffect(() => {
     setMounted(true);
@@ -44,16 +45,16 @@ export default function Navbar() {
         {/* Brand */}
         <Link to="/" className="flex shrink-0 items-center gap-2.5 group">
           <span className="grid h-7 w-7 place-items-center rounded-md border border-border-strong bg-surface-elevated font-mono text-xs font-semibold text-foreground transition-colors group-hover:border-accent">
-            {PROFILE.monogram}
+            {profile.monogram}
           </span>
           <span className="text-sm font-semibold tracking-tight text-foreground">
-            {PROFILE.shortName}
+            {profile.shortName}
           </span>
         </Link>
 
         {/* Desktop Navigation */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const active = isActive(item.path);
             return (
               <Link
@@ -84,11 +85,11 @@ export default function Navbar() {
           <button
             type="button"
             onClick={togglePalette}
-            aria-label="Cari halaman atau proyek"
+            aria-label={ui.nav.searchAria}
             className="hidden h-8 items-center gap-2 rounded-md border border-border bg-panel px-2.5 text-xs text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground sm:inline-flex"
           >
             <Search className="h-3.5 w-3.5" />
-            <span>Cari</span>
+            <span>{ui.nav.search}</span>
             <kbd className="rounded border border-border bg-surface px-1 py-0.5 font-mono text-[10px] text-dim">
               Ctrl K
             </kbd>
@@ -96,8 +97,22 @@ export default function Navbar() {
 
           <button
             type="button"
+            onClick={toggleLang}
+            aria-label={ui.nav.langAria}
+            title={ui.nav.langAria}
+            className="inline-flex h-8 items-center rounded-md border border-border bg-panel px-2 font-mono text-[11px] font-medium text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
+          >
+            <span className={cn(lang === 'id' && 'text-foreground font-semibold')}>ID</span>
+            <span className="mx-1 text-dim">/</span>
+            <span className={cn(lang === 'en' && 'text-foreground font-semibold')}>EN</span>
+          </button>
+
+          <button
+            type="button"
             onClick={toggleTheme}
-            aria-label={mounted && resolvedTheme === 'dark' ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
+            aria-label={
+              mounted && resolvedTheme === 'dark' ? ui.nav.toggleToLight : ui.nav.toggleToDark
+            }
             className="grid h-8 w-8 place-items-center rounded-md border border-border bg-panel text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
           >
             {mounted && resolvedTheme === 'dark' ? (
@@ -108,19 +123,19 @@ export default function Navbar() {
           </button>
 
           <a
-            href={PROFILE.cvPath}
+            href={profile.cvPath}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden h-8 items-center gap-1.5 rounded-md bg-accent px-3 text-xs font-medium text-white transition-colors hover:bg-accent-hover sm:inline-flex"
           >
             <FileText className="h-3.5 w-3.5" />
-            <span>CV</span>
+            <span>{ui.nav.cv}</span>
           </a>
 
           <button
             type="button"
             onClick={() => setIsMobileOpen((prev) => !prev)}
-            aria-label="Buka menu navigasi"
+            aria-label={ui.nav.openMenu}
             aria-expanded={isMobileOpen}
             className="grid h-8 w-8 place-items-center rounded-md border border-border bg-panel text-foreground lg:hidden"
           >
@@ -141,7 +156,7 @@ export default function Navbar() {
             className="border-b border-border bg-background/95 px-5 py-4 backdrop-blur-md lg:hidden"
           >
             <div className="flex flex-col gap-1">
-              {NAV_ITEMS.map((item) => (
+              {navItems.map((item) => (
                 <Link
                   key={item.path}
                   to={item.path}
@@ -166,16 +181,16 @@ export default function Navbar() {
                 className="flex h-9 flex-1 items-center justify-center gap-2 rounded-md border border-border bg-panel text-xs font-medium text-foreground"
               >
                 <Search className="h-3.5 w-3.5" />
-                Cari cepat
+                {ui.nav.quickSearch}
               </button>
               <a
-                href={PROFILE.cvPath}
+                href={profile.cvPath}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-9 flex-1 items-center justify-center gap-2 rounded-md bg-accent text-xs font-medium text-white"
               >
                 <FileText className="h-3.5 w-3.5" />
-                Lihat CV
+                {ui.nav.viewCv}
               </a>
             </div>
           </motion.nav>

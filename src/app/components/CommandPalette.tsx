@@ -10,15 +10,15 @@ import {
   FileText,
   FolderGit2,
   Home,
+  Languages,
   Mail,
   Search,
   SunMoon,
   User,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { PROFILE } from '../../data/profile.ts';
-import { PROJECTS } from '../../data/projects.ts';
 import { useWorkspace } from '../../context/WorkspaceContext.tsx';
+import { usePortfolioData } from '../../lib/usePortfolioData.ts';
 import { cn, copyToClipboard } from '../../lib/utils.ts';
 
 interface PaletteAction {
@@ -34,23 +34,24 @@ export default function CommandPalette() {
   const navigate = useNavigate();
   const { resolvedTheme, setTheme } = useTheme();
   const { isPaletteOpen, setPaletteOpen, openProjectById } = useWorkspace();
+  const { profile, projects, toggleLang, ui } = usePortfolioData();
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const actions = useMemo<PaletteAction[]>(() => {
     const navActions: PaletteAction[] = [
-      { id: 'nav-home', group: 'Halaman', label: 'Beranda', hint: '/', icon: Home, run: () => navigate('/') },
-      { id: 'nav-exp', group: 'Halaman', label: 'Pengalaman & PKL', hint: '/experience', icon: Briefcase, run: () => navigate('/experience') },
-      { id: 'nav-proj', group: 'Halaman', label: 'Daftar Proyek', hint: '/projects', icon: FolderGit2, run: () => navigate('/projects') },
-      { id: 'nav-cert', group: 'Halaman', label: 'Sertifikat', hint: '/certificates', icon: Award, run: () => navigate('/certificates') },
-      { id: 'nav-about', group: 'Halaman', label: 'Tentang Saya', hint: '/about', icon: User, run: () => navigate('/about') },
-      { id: 'nav-contact', group: 'Halaman', label: 'Kontak', hint: '/contact', icon: Mail, run: () => navigate('/contact') },
+      { id: 'nav-home', group: ui.palette.groupPages, label: ui.nav.home, hint: '/', icon: Home, run: () => navigate('/') },
+      { id: 'nav-exp', group: ui.palette.groupPages, label: ui.nav.experience, hint: '/experience', icon: Briefcase, run: () => navigate('/experience') },
+      { id: 'nav-proj', group: ui.palette.groupPages, label: ui.nav.projects, hint: '/projects', icon: FolderGit2, run: () => navigate('/projects') },
+      { id: 'nav-cert', group: ui.palette.groupPages, label: ui.nav.certificates, hint: '/certificates', icon: Award, run: () => navigate('/certificates') },
+      { id: 'nav-about', group: ui.palette.groupPages, label: ui.nav.about, hint: '/about', icon: User, run: () => navigate('/about') },
+      { id: 'nav-contact', group: ui.palette.groupPages, label: ui.nav.contact, hint: '/contact', icon: Mail, run: () => navigate('/contact') },
     ];
 
-    const projectActions: PaletteAction[] = PROJECTS.slice(0, 6).map((p) => ({
+    const projectActions: PaletteAction[] = projects.slice(0, 6).map((p) => ({
       id: `proj-${p.id}`,
-      group: 'Case Studies',
+      group: ui.palette.groupProjects,
       label: p.title,
       hint: p.categoryLabel,
       icon: FolderGit2,
@@ -60,35 +61,43 @@ export default function CommandPalette() {
     const quickActions: PaletteAction[] = [
       {
         id: 'act-cv',
-        group: 'Aksi',
-        label: 'Buka CV (Siap Cetak)',
-        hint: 'Tab baru',
+        group: ui.palette.groupActions,
+        label: ui.palette.openCv,
+        hint: ui.palette.newTab,
         icon: FileText,
-        run: () => window.open(PROFILE.cvPath, '_blank', 'noopener,noreferrer'),
+        run: () => window.open(profile.cvPath, '_blank', 'noopener,noreferrer'),
       },
       {
         id: 'act-email',
-        group: 'Aksi',
-        label: 'Salin Alamat Email',
-        hint: PROFILE.contact.email,
+        group: ui.palette.groupActions,
+        label: ui.palette.copyEmail,
+        hint: profile.contact.email,
         icon: Copy,
         run: async () => {
-          const ok = await copyToClipboard(PROFILE.contact.email);
-          toast[ok ? 'success' : 'error'](ok ? 'Email disalin ke clipboard.' : 'Gagal menyalin email.');
+          const ok = await copyToClipboard(profile.contact.email);
+          toast[ok ? 'success' : 'error'](ok ? ui.palette.emailCopiedOk : ui.palette.emailCopiedErr);
         },
       },
       {
+        id: 'act-lang',
+        group: ui.palette.groupActions,
+        label: ui.palette.toggleLang,
+        hint: ui.palette.toOtherLang,
+        icon: Languages,
+        run: toggleLang,
+      },
+      {
         id: 'act-theme',
-        group: 'Aksi',
-        label: 'Ganti Mode Gelap / Terang',
-        hint: resolvedTheme === 'dark' ? 'Ke mode terang' : 'Ke mode gelap',
+        group: ui.palette.groupActions,
+        label: ui.palette.toggleTheme,
+        hint: resolvedTheme === 'dark' ? ui.palette.toLight : ui.palette.toDark,
         icon: SunMoon,
         run: () => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark'),
       },
     ];
 
     return [...navActions, ...projectActions, ...quickActions];
-  }, [navigate, openProjectById, resolvedTheme, setTheme]);
+  }, [navigate, openProjectById, profile, projects, resolvedTheme, setTheme, toggleLang, ui]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -138,7 +147,7 @@ export default function CommandPalette() {
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
-            aria-label="Cari halaman atau proyek"
+            aria-label={ui.palette.aria}
             className="w-full max-w-lg overflow-hidden rounded-xl border border-border-strong bg-panel shadow-2xl"
           >
             <div className="flex items-center gap-3 border-b border-border px-4 py-3">
@@ -160,7 +169,7 @@ export default function CommandPalette() {
                     runAction(filtered[selectedIndex]);
                   }
                 }}
-                placeholder="Cari halaman, proyek, atau aksi..."
+                placeholder={ui.palette.placeholder}
                 className="w-full bg-transparent text-sm text-foreground placeholder:text-dim focus:outline-none"
               />
               <kbd className="rounded border border-border bg-surface px-1.5 py-0.5 font-mono text-[10px] text-dim">
@@ -171,7 +180,7 @@ export default function CommandPalette() {
             <div className="max-h-[55vh] overflow-y-auto p-2">
               {filtered.length === 0 ? (
                 <p className="px-3 py-8 text-center text-xs text-muted-foreground">
-                  Tidak ada hasil untuk &ldquo;{query}&rdquo;.
+                  {ui.palette.empty} &ldquo;{query}&rdquo;.
                 </p>
               ) : (
                 filtered.map((item, idx) => {

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight, Award } from 'lucide-react';
-import { CERTIFICATES } from '../../data/certificates.ts';
 import type { Certificate } from '../../types/portfolio.ts';
 import { useWorkspace } from '../../context/WorkspaceContext.tsx';
+import { usePortfolioData } from '../../lib/usePortfolioData.ts';
 import { cn } from '../../lib/utils.ts';
 
 type CertFilter = 'Semua' | Certificate['category'];
@@ -11,12 +11,13 @@ const CERT_FILTERS: CertFilter[] = ['Semua', 'Industri', 'Sertifikat', 'Prestasi
 
 export default function CertificatesPage() {
   const { openCert } = useWorkspace();
+  const { certificates, ui, getCertCategoryLabel } = usePortfolioData();
   const [filter, setFilter] = useState<CertFilter>('Semua');
 
   const items =
     filter === 'Semua'
-      ? CERTIFICATES
-      : CERTIFICATES.filter((c) => c.category === filter);
+      ? certificates
+      : certificates.filter((c) => c.category === filter);
 
   return (
     <div className="mx-auto max-w-[1040px] px-5 py-12 sm:px-6 lg:py-16">
@@ -26,14 +27,13 @@ export default function CertificatesPage() {
         transition={{ duration: 0.35 }}
       >
         <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
-          Bukti belajar &amp; PKL
+          {ui.certificates.tag}
         </p>
         <h1 className="mt-1.5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-          Sertifikat &amp; pencapaian
+          {ui.certificates.title}
         </h1>
         <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-          Sertifikat PKL, kursus online yang sudah diselesaikan, serta penghargaan lomba. Klik
-          kartu untuk memperbesar gambar.
+          {ui.certificates.subtitle}
         </p>
 
         <div className="mt-8 flex flex-wrap gap-1.5">
@@ -49,7 +49,7 @@ export default function CertificatesPage() {
                   : 'border-border bg-panel text-muted-foreground hover:border-border-strong hover:text-foreground',
               )}
             >
-              {cat}
+              {cat === 'Semua' ? ui.certificates.all : getCertCategoryLabel(cat)}
             </button>
           ))}
         </div>
@@ -86,7 +86,7 @@ export default function CertificatesPage() {
                 <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-dim">
                   <span className="inline-flex items-center gap-1 uppercase tracking-wider text-accent">
                     <Award className="h-3 w-3" />
-                    {cert.category}
+                    {getCertCategoryLabel(cert.category)}
                   </span>
                   <span>{cert.date}</span>
                 </div>
@@ -105,7 +105,7 @@ export default function CertificatesPage() {
                       onClick={(e) => e.stopPropagation()}
                       className="inline-flex items-center gap-1 font-mono text-[11px] text-accent hover:text-accent-hover"
                     >
-                      Cek keaslian · {cert.credentialId}
+                      {ui.certificates.verify} · {cert.credentialId}
                       <ArrowUpRight className="h-3 w-3" />
                     </a>
                   </div>

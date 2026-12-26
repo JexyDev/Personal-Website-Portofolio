@@ -2,50 +2,12 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight, FileText, Github, Linkedin, Mail } from 'lucide-react';
-import { PROFILE } from '../../data/profile.ts';
-import { PROJECTS } from '../../data/projects.ts';
-import { SKILL_DOMAINS } from '../../data/skills.ts';
-import { EXPERIENCES } from '../../data/experience.ts';
 import { useWorkspace } from '../../context/WorkspaceContext.tsx';
+import { usePortfolioData } from '../../lib/usePortfolioData.ts';
 import HighlightStats from '../components/HighlightStats.tsx';
 import ProjectVisual from '../components/ProjectVisual.tsx';
 import SpotlightCard from '../components/SpotlightCard.tsx';
 import { cn } from '../../lib/utils.ts';
-
-const WORK_STEPS = [
-  {
-    step: '01',
-    title: 'Dengarkan masalah',
-    summary:
-      'Saya mulai dari bertanya siapa yang memakai aplikasi dan bagian mana yang paling bikin repot.',
-    example:
-      'Di JerrTech, saya menyebar survei ke teman-teman sekolah dulu supaya tahu keluhan laptop yang paling sering muncul.',
-  },
-  {
-    step: '02',
-    title: 'Susun alur & data',
-    summary:
-      'Sebelum menulis banyak kode, saya rapikan dulu alur halaman dan susunan tabel database supaya tidak berantakan nanti.',
-    example:
-      'Di berseka.id, aturan akses 14 jenis pengguna dan relasi 83 tabel dirancang jelas supaya data tetap konsisten.',
-  },
-  {
-    step: '03',
-    title: 'Bangun & coba langsung',
-    summary:
-      'Kode dibagi per fitur kecil, dicek di HP maupun laptop, lalu dites supaya tidak ada tombol mati atau data hilang.',
-    example:
-      'Selama PKL, saya memperbaiki tampilan logbook yang bermasalah di iPhone Safari setelah menerima laporan langsung.',
-  },
-  {
-    step: '04',
-    title: 'Rilis & rawat',
-    summary:
-      'Setiap pembaruan dicek otomatis sebelum online, dan dicatat rapi supaya gampang dilanjutkan tim.',
-    example:
-      'Di Bitanic, alur kerja Git dirapikan jadi 3 tahap dengan pengecekan kode otomatis di GitHub.',
-  },
-] as const;
 
 const TOOL_LIST = [
   'React',
@@ -66,13 +28,15 @@ const TOOL_LIST = [
 
 export default function HomePage() {
   const { openProjectById } = useWorkspace();
-  const [activeDomainId, setActiveDomainId] = useState(SKILL_DOMAINS[0]?.id ?? 'frontend');
+  const { profile, projects, skillDomains, experiences, workSteps, ui, getProjectStatusLabel } =
+    usePortfolioData();
+  const [activeDomainId, setActiveDomainId] = useState(skillDomains[0]?.id ?? 'frontend');
   const [activeStepIdx, setActiveStepIdx] = useState(0);
 
-  const featuredProjects = PROJECTS.filter((p) => p.featured);
-  const activeDomain = SKILL_DOMAINS.find((d) => d.id === activeDomainId) ?? SKILL_DOMAINS[0];
-  const activeStep = WORK_STEPS[activeStepIdx] ?? WORK_STEPS[0];
-  const pkl = EXPERIENCES[0];
+  const featuredProjects = projects.filter((p) => p.featured);
+  const activeDomain = skillDomains.find((d) => d.id === activeDomainId) ?? skillDomains[0];
+  const activeStep = workSteps[activeStepIdx] ?? workSteps[0];
+  const pkl = experiences[0];
 
   return (
     <div>
@@ -94,17 +58,17 @@ export default function HomePage() {
             >
               <div className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-panel/90 px-3 py-1 font-mono text-[11px] text-muted-foreground">
                 <span className="status-dot" />
-                <span>{PROFILE.headlineTag}</span>
+                <span>{profile.headlineTag}</span>
               </div>
 
               <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-[-0.032em] text-foreground sm:text-5xl lg:text-[54px]">
-                {PROFILE.fullName}
+                {profile.fullName}
               </h1>
 
-              <p className="mt-3 text-base font-medium text-accent">{PROFILE.role}</p>
+              <p className="mt-3 text-base font-medium text-accent">{profile.role}</p>
 
               <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
-                {PROFILE.intro}
+                {profile.intro}
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -112,24 +76,24 @@ export default function HomePage() {
                   to="/projects"
                   className="inline-flex h-10 items-center gap-2 rounded-md bg-accent px-4 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
                 >
-                  Lihat proyek
+                  {ui.home.ctaProjects}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
-                  href={PROFILE.cvPath}
+                  href={profile.cvPath}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex h-10 items-center gap-2 rounded-md border border-border-strong bg-panel px-4 text-sm font-medium text-foreground transition-colors hover:bg-surface"
                 >
                   <FileText className="h-4 w-4" />
-                  Lihat CV
+                  {ui.home.ctaCv}
                 </a>
               </div>
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-6 border-t border-border pt-6">
                 <div className="flex flex-wrap items-center gap-5 text-xs text-muted-foreground">
                   <a
-                    href={PROFILE.contact.github}
+                    href={profile.contact.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
@@ -138,7 +102,7 @@ export default function HomePage() {
                     GitHub
                   </a>
                   <a
-                    href={PROFILE.contact.linkedin}
+                    href={profile.contact.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
@@ -147,7 +111,7 @@ export default function HomePage() {
                     LinkedIn
                   </a>
                   <a
-                    href={`mailto:${PROFILE.contact.email}`}
+                    href={`mailto:${profile.contact.email}`}
                     className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
                   >
                     <Mail className="h-3.5 w-3.5" />
@@ -156,7 +120,7 @@ export default function HomePage() {
                 </div>
 
                 <img
-                  src={PROFILE.signature}
+                  src={profile.signature}
                   alt="Tanda tangan Jeremy Darrell"
                   className="signature-ink h-9 w-auto select-none"
                 />
@@ -172,16 +136,16 @@ export default function HomePage() {
               <figure className="panel-card mx-auto max-w-[290px] overflow-hidden shadow-xl shadow-black/15 md:ml-auto md:mr-0">
                 <div className="aspect-[3/4] bg-surface">
                   <img
-                    src={PROFILE.portrait}
+                    src={profile.portrait}
                     alt="Jeremy Darrell Andreas — SMK Wikrama Bogor"
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
                 <figcaption className="flex items-center justify-between border-t border-border px-3.5 py-2.5 text-[11px] text-dim">
-                  <span>{PROFILE.location}</span>
+                  <span>{profile.location}</span>
                   <span className="inline-flex items-center gap-1.5 text-emerald">
                     <span className="status-dot" />
-                    Siap berkontribusi
+                    {ui.home.readyToContribute}
                   </span>
                 </figcaption>
               </figure>
@@ -205,16 +169,16 @@ export default function HomePage() {
       >
         <div className="mb-7 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-[11px] tracking-wider text-dim">02 / PROYEK UTAMA</p>
+            <p className="font-mono text-[11px] tracking-wider text-dim">{ui.home.featuredTag}</p>
             <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-foreground">
-              Karya yang paling sering saya kerjakan
+              {ui.home.featuredTitle}
             </h2>
           </div>
           <Link
             to="/projects"
             className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
-            Semua proyek ({PROJECTS.length})
+            {ui.home.allProjects} ({projects.length})
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -227,13 +191,15 @@ export default function HomePage() {
               onClick={() => openProjectById(project.id)}
               tabIndex={0}
               role="button"
-              ariaLabel={`Lihat detail proyek ${project.title}`}
+              ariaLabel={`${ui.home.viewDetailAria} ${project.title}`}
               className="group flex flex-col overflow-hidden text-left"
             >
               <ProjectVisual project={project} />
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex items-center justify-between gap-2 text-xs text-dim">
-                  <span className="font-mono text-[11px] text-accent">{project.status}</span>
+                  <span className="font-mono text-[11px] text-accent">
+                    {getProjectStatusLabel(project.status)}
+                  </span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
                 </div>
                 <h3 className="mt-1.5 text-base font-semibold text-foreground transition-colors group-hover:text-accent">
@@ -257,13 +223,13 @@ export default function HomePage() {
         className="mx-auto max-w-[1040px] px-5 pt-16 sm:px-6"
       >
         <p className="mb-4 font-mono text-[11px] tracking-wider text-dim">
-          03 / PENGALAMAN &amp; KEAHLIAN
+          {ui.home.expSkillsTag}
         </p>
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {pkl && (
             <SpotlightCard className="p-6 lg:col-span-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-dim">Pengalaman terbaru</span>
+                <span className="text-xs font-medium text-dim">{ui.home.latestExp}</span>
                 <span className="rounded-full border border-emerald/25 bg-emerald-soft px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald">
                   {pkl.badge}
                 </span>
@@ -278,7 +244,7 @@ export default function HomePage() {
                 to="/experience"
                 className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-accent transition-colors hover:text-accent-hover"
               >
-                Baca cerita PKL
+                {ui.home.readInternship}
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </SpotlightCard>
@@ -286,14 +252,14 @@ export default function HomePage() {
 
           <SpotlightCard className="p-6 lg:col-span-7">
             <h2 className="text-xl font-semibold tracking-tight text-foreground">
-              Teknologi yang biasa saya pakai
+              {ui.home.skillsTitle}
             </h2>
             <p className="mt-1 text-xs text-muted-foreground">
-              Pilih bidang untuk melihat alat dan proyek yang memakainya.
+              {ui.home.skillsSubtitle}
             </p>
 
             <div className="mt-4 flex flex-wrap gap-1.5">
-              {SKILL_DOMAINS.map((domain) => {
+              {skillDomains.map((domain) => {
                 const active = domain.id === activeDomain.id;
                 return (
                   <button
@@ -326,9 +292,9 @@ export default function HomePage() {
                 ))}
               </div>
               <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-border pt-3">
-                <span className="text-[11px] text-dim">Dipakai di:</span>
+                <span className="text-[11px] text-dim">{ui.home.usedIn}</span>
                 {activeDomain.projectIds.map((pid) => {
-                  const proj = PROJECTS.find((p) => p.id === pid);
+                  const proj = projects.find((p) => p.id === pid);
                   if (!proj) return null;
                   return (
                     <button
@@ -355,13 +321,13 @@ export default function HomePage() {
         transition={{ duration: 0.35 }}
         className="mx-auto max-w-[1040px] px-5 pt-16 sm:px-6"
       >
-        <p className="font-mono text-[11px] tracking-wider text-dim">04 / CARA KERJA</p>
+        <p className="font-mono text-[11px] tracking-wider text-dim">{ui.home.workflowTag}</p>
         <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-foreground">
-          Biasanya saya mulai dari mana?
+          {ui.home.workflowTitle}
         </h2>
 
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {WORK_STEPS.map((item, idx) => {
+          {workSteps.map((item, idx) => {
             const active = idx === activeStepIdx;
             return (
               <button
@@ -392,7 +358,7 @@ export default function HomePage() {
         <SpotlightCard className="mt-3 p-5 sm:p-6">
           <p className="text-sm font-medium text-foreground">{activeStep.summary}</p>
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-            <span className="font-mono text-accent">Contoh nyata:</span> {activeStep.example}
+            <span className="font-mono text-accent">{ui.home.realExample}</span> {activeStep.example}
           </p>
         </SpotlightCard>
       </motion.section>

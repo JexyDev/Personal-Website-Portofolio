@@ -1,15 +1,13 @@
 import { Link } from 'react-router';
 import { motion } from 'motion/react';
 import { ArrowUpRight, Award, Briefcase, CheckCircle2, MapPin } from 'lucide-react';
-import { EXPERIENCES } from '../../data/experience.ts';
-import { PROJECTS } from '../../data/projects.ts';
-import { REFERENCES } from '../../data/profile.ts';
-import { CERTIFICATES } from '../../data/certificates.ts';
 import { useWorkspace } from '../../context/WorkspaceContext.tsx';
+import { usePortfolioData } from '../../lib/usePortfolioData.ts';
 
 export default function ExperiencePage() {
   const { openProjectById, openCert } = useWorkspace();
-  const pklCert = CERTIFICATES.find((c) => c.id === 'pkl-makerindo');
+  const { experiences, projects, references, certificates, ui } = usePortfolioData();
+  const pklCert = certificates.find((c) => c.id === 'pkl-makerindo');
 
   return (
     <div className="mx-auto max-w-[1040px] px-5 py-12 sm:px-6 lg:py-16">
@@ -19,18 +17,17 @@ export default function ExperiencePage() {
         transition={{ duration: 0.35 }}
       >
         <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
-          Pengalaman &amp; PKL
+          {ui.experience.tag}
         </p>
         <h1 className="mt-1.5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-          Pengalaman kerja dan proyek
+          {ui.experience.title}
         </h1>
         <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-          Ringkasan pengalaman selama 6 bulan PKL di industri dan proyek usaha kecil yang saya
-          bangun di sekolah.
+          {ui.experience.subtitle}
         </p>
 
         <div className="mt-10 space-y-6">
-          {EXPERIENCES.map((exp) => (
+          {experiences.map((exp) => (
             <article key={exp.id} className="panel-card overflow-hidden">
               <div className="border-b border-border bg-surface/50 px-6 py-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -74,7 +71,7 @@ export default function ExperiencePage() {
 
                 <div>
                   <h3 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-dim">
-                    Yang saya kerjakan
+                    {ui.experience.whatIDid}
                   </h3>
                   <ul className="space-y-2.5">
                     {exp.highlights.map((item) => (
@@ -99,7 +96,7 @@ export default function ExperiencePage() {
 
                 <div className="flex flex-wrap items-center gap-2.5 border-t border-border pt-4">
                   {exp.projectIds.map((pid) => {
-                    const proj = PROJECTS.find((p) => p.id === pid);
+                    const proj = projects.find((p) => p.id === pid);
                     if (!proj) return null;
                     return (
                       <button
@@ -108,7 +105,7 @@ export default function ExperiencePage() {
                         onClick={() => openProjectById(pid)}
                         className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border-strong bg-surface px-3 text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
                       >
-                        Lihat proyek: {proj.title}
+                        {ui.experience.viewProject} {proj.title}
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </button>
                     );
@@ -121,7 +118,7 @@ export default function ExperiencePage() {
                       className="inline-flex h-8 items-center gap-1.5 rounded-md bg-accent px-3 text-xs font-medium text-white transition-colors hover:bg-accent-hover"
                     >
                       <Award className="h-3.5 w-3.5" />
-                      Lihat Sertifikat PKL
+                      {ui.experience.viewPklCert}
                     </button>
                   )}
                 </div>
@@ -133,13 +130,13 @@ export default function ExperiencePage() {
         {/* Industry & Academic Supervisors */}
         <section className="mt-12">
           <h2 className="text-lg font-semibold tracking-tight text-foreground">
-            Pembimbing &amp; Referensi
+            {ui.experience.refsTitle}
           </h2>
           <p className="mt-1 text-xs text-dim">
-            Kontak pembimbing tersedia jika diperlukan untuk proses rekrutmen.
+            {ui.experience.refsNote}
           </p>
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {REFERENCES.map((ref) => (
+            {references.map((ref) => (
               <div key={ref.name} className="panel-card p-5">
                 <p className="text-sm font-semibold text-foreground">{ref.name}</p>
                 <p className="mt-1 text-xs font-medium text-accent">{ref.role}</p>
@@ -152,7 +149,7 @@ export default function ExperiencePage() {
               to="/contact"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover"
             >
-              Minta referensi lengkap atau diskusikan peluang →
+              {ui.experience.refsCta}
             </Link>
           </div>
         </section>

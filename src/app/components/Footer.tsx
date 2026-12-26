@@ -1,27 +1,28 @@
 import { Link } from 'react-router';
 import { Github, Instagram, Linkedin, Mail } from 'lucide-react';
-import { PROFILE } from '../../data/profile.ts';
+import { usePortfolioData } from '../../lib/usePortfolioData.ts';
 
 export default function Footer() {
+  const { profile, ui } = usePortfolioData();
   return (
     <footer className="mt-20 border-t border-border bg-panel/40">
       <div className="mx-auto flex max-w-[1040px] flex-col items-start justify-between gap-6 px-5 py-10 sm:flex-row sm:items-center sm:px-6">
         <div className="space-y-1">
-          <p className="text-xs font-medium text-muted-foreground">{PROFILE.statusLabel}</p>
+          <p className="text-xs font-medium text-muted-foreground">{profile.statusLabel}</p>
           <p className="text-xs text-dim">
-            © {new Date().getFullYear()} {PROFILE.fullName} · {PROFILE.school}
+            © {new Date().getFullYear()} {profile.fullName} · {profile.school}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
           <Link to="/experience" className="transition-colors hover:text-foreground">
-            Pengalaman
+            {ui.nav.experience}
           </Link>
           <Link to="/projects" className="transition-colors hover:text-foreground">
-            Proyek
+            {ui.nav.projects}
           </Link>
           <a
-            href={PROFILE.cvPath}
+            href={profile.cvPath}
             target="_blank"
             rel="noopener noreferrer"
             className="transition-colors hover:text-foreground"
@@ -31,7 +32,7 @@ export default function Footer() {
           <span className="h-3.5 w-px bg-border" aria-hidden="true" />
           <div className="flex items-center gap-2.5">
             <a
-              href={PROFILE.contact.github}
+              href={profile.contact.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
@@ -40,7 +41,7 @@ export default function Footer() {
               <Github className="h-4 w-4" />
             </a>
             <a
-              href={PROFILE.contact.linkedin}
+              href={profile.contact.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
@@ -49,7 +50,7 @@ export default function Footer() {
               <Linkedin className="h-4 w-4" />
             </a>
             <a
-              href={PROFILE.contact.instagram}
+              href={profile.contact.instagram}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
@@ -58,7 +59,7 @@ export default function Footer() {
               <Instagram className="h-4 w-4" />
             </a>
             <a
-              href={`mailto:${PROFILE.contact.email}`}
+              href={`mailto:${profile.contact.email}`}
               aria-label="Email"
               className="text-muted-foreground transition-colors hover:text-foreground"
             >

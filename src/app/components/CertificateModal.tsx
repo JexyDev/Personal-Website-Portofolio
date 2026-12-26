@@ -2,16 +2,21 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Copy, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { useWorkspace } from '../../context/WorkspaceContext.tsx';
+import { usePortfolioData } from '../../lib/usePortfolioData.ts';
 import { copyToClipboard } from '../../lib/utils.ts';
 
 export default function CertificateModal() {
-  const { activeCert, closeCert } = useWorkspace();
+  const { activeCert: rawCert, closeCert } = useWorkspace();
+  const { certificates, ui } = usePortfolioData();
+  const activeCert = rawCert
+    ? (certificates.find((c) => c.id === rawCert.id) ?? rawCert)
+    : null;
 
   const handleCopyId = async () => {
     if (!activeCert?.credentialId) return;
     const ok = await copyToClipboard(activeCert.credentialId);
     toast[ok ? 'success' : 'error'](
-      ok ? 'Nomor sertifikat disalin.' : 'Gagal menyalin nomor sertifikat.',
+      ok ? ui.certModal.copiedOk : ui.certModal.copiedErr,
     );
   };
 
@@ -49,7 +54,7 @@ export default function CertificateModal() {
               <button
                 type="button"
                 onClick={closeCert}
-                aria-label="Tutup pratinjau sertifikat"
+                aria-label={ui.certModal.closeAria}
                 className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-border bg-surface text-muted-foreground hover:text-foreground"
               >
                 <X className="h-4 w-4" />
@@ -84,7 +89,7 @@ export default function CertificateModal() {
                     rel="noopener noreferrer"
                     className="inline-flex h-8 items-center gap-1.5 rounded-md bg-accent px-3 text-xs font-medium text-white hover:bg-accent-hover"
                   >
-                    Cek keaslian
+                    {ui.certModal.verify}
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 )}

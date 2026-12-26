@@ -1,10 +1,15 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, CheckCircle2, FileText, Github, X } from 'lucide-react';
 import { useWorkspace } from '../../context/WorkspaceContext.tsx';
+import { usePortfolioData } from '../../lib/usePortfolioData.ts';
 import ProjectVisual from './ProjectVisual.tsx';
 
 export default function ProjectDrawer() {
-  const { activeProject, closeProject } = useWorkspace();
+  const { activeProject: rawProject, closeProject } = useWorkspace();
+  const { projects, ui, getProjectStatusLabel } = usePortfolioData();
+  const activeProject = rawProject
+    ? (projects.find((p) => p.id === rawProject.id) ?? rawProject)
+    : null;
 
   return (
     <AnimatePresence>
@@ -32,7 +37,7 @@ export default function ProjectDrawer() {
             <div className="flex items-center justify-between border-b border-border px-6 py-4">
               <div className="min-w-0">
                 <p className="text-xs text-dim">
-                  Detail proyek · {activeProject.categoryLabel} · {activeProject.year}
+                  {ui.drawer.headerPrefix} · {activeProject.categoryLabel} · {activeProject.year}
                 </p>
                 <h2 className="truncate text-lg font-semibold tracking-tight text-foreground">
                   {activeProject.title}
@@ -41,7 +46,7 @@ export default function ProjectDrawer() {
               <button
                 type="button"
                 onClick={closeProject}
-                aria-label="Tutup detail proyek"
+                aria-label={ui.drawer.closeAria}
                 className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-border bg-surface text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
               >
                 <X className="h-4 w-4" />
@@ -58,7 +63,7 @@ export default function ProjectDrawer() {
                 <div>
                   <div className="mb-2 flex flex-wrap items-center gap-2">
                     <span className="rounded-full border border-accent-border bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
-                      {activeProject.status}
+                      {getProjectStatusLabel(activeProject.status)}
                     </span>
                     <span className="text-xs text-muted-foreground">{activeProject.role}</span>
                   </div>
@@ -85,7 +90,7 @@ export default function ProjectDrawer() {
                 {/* Challenge */}
                 <div className="space-y-2">
                   <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-dim">
-                    Masalah yang diselesaikan
+                    {ui.drawer.challenge}
                   </h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     {activeProject.challenge}
@@ -95,7 +100,7 @@ export default function ProjectDrawer() {
                 {/* Solution */}
                 <div className="space-y-2.5">
                   <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-dim">
-                    Yang saya kerjakan
+                    {ui.drawer.solution}
                   </h3>
                   <ul className="space-y-2">
                     {activeProject.solution.map((step) => (
@@ -110,7 +115,7 @@ export default function ProjectDrawer() {
                 {/* Stack */}
                 <div className="space-y-2">
                   <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-dim">
-                    Teknologi
+                    {ui.drawer.stack}
                   </h3>
                   <div className="flex flex-wrap gap-1.5">
                     {activeProject.stack.map((tech) => (

@@ -22,9 +22,9 @@ export const PROJECTS: Project[] = [
       'Memperbaiki bug tampilan di iPhone Safari serta membantu merapikan proses rilis ke server.',
     ],
     outcomes: [
-      { label: 'Database', value: '83 tabel' },
-      { label: 'Jalur API', value: '727 jalur' },
-      { label: 'Kontribusi', value: '1.371+ commit' },
+      { label: 'Database', value: '83 model' },
+      { label: 'Definisi rute', value: '662' },
+      { label: 'Kontribusi', value: '1.374 commit' },
     ],
     stack: ['TypeScript', 'React', 'Express', 'Prisma', 'PostgreSQL', 'Redis', 'Docker'],
     visualKind: 'image',
@@ -62,7 +62,7 @@ export const PROJECTS: Project[] = [
     visualKind: 'image',
     image: '/projects/bitanic-real.jpg',
     links: [
-      { label: 'Lihat di GitHub', url: 'https://github.com/JexyDev/Bitanic', kind: 'github' },
+      { label: 'Profil GitHub (repo privat)', url: 'https://github.com/JexyDev', kind: 'github' },
     ],
   },
   {
