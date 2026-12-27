@@ -2,6 +2,37 @@ import type { Project } from '../types/portfolio.ts';
 
 export const PROJECTS: Project[] = [
   {
+    id: 'agentgate',
+    title: 'AgentGate v1.1.0',
+    subtitle: 'Gateway keamanan multi-tenant open-source untuk tool call MCP',
+    category: 'iot-backend',
+    categoryLabel: 'Backend & Security',
+    year: '2026',
+    status: 'Aktif',
+    featured: true,
+    role: 'Pembuat & pengembang (proyek belajar)',
+    summary:
+      'Prototipe open-source (MIT) untuk mempelajari keamanan panggilan tool Model Context Protocol (MCP) dengan TypeScript, Node.js 22, dan React 19. Persistensi lokal masih memakai node:sqlite.',
+    challenge:
+      'Saat mempelajari agen AI berbasis MCP, dibutuhkan guardrail agar agen tidak membocorkan secret ke log, menjalankan aksi berisiko tanpa review, atau mengakses IP privat.',
+    solution: [
+      'Membangun pipeline intersepsi 5 tahap: RBAC 5 peran, token-bucket rate limiter, pemindai DLP (termasuk NIK Indonesia), policy engine, dan antrean persetujuan HITL.',
+      'Menambahkan AES-256-GCM Secret Vault, audit log hash-chain SHA-256, proxy HTTP upstream v1.1 dengan blokir SSRF, dan helper PostgreSQL 16 FORCE RLS.',
+      'Membuat 10 halaman control plane dengan React 19 + Tailwind CSS 4 serta 18/18 tes otomatis lulus (node:test).',
+    ],
+    outcomes: [
+      { label: 'Tes otomatis', value: '18/18 lulus' },
+      { label: 'Lisensi', value: 'MIT (Publik)' },
+      { label: 'Latensi p50', value: '0,676 ms*' },
+    ],
+    stack: ['TypeScript', 'Node.js 22', 'React 19', 'PostgreSQL 16', 'Docker', 'Zod'],
+    visualKind: 'image',
+    image: '/share/agentgate-v1.1.png',
+    links: [
+      { label: 'Repo GitHub (MIT)', url: 'https://github.com/JexyDev/agentgate', kind: 'github' },
+    ],
+  },
+  {
     id: 'berseka',
     title: 'BERSEKA (berseka.id)',
     subtitle: 'Aplikasi pemilahan sampah dan pantauan KKN di Bandung',
@@ -73,7 +104,7 @@ export const PROJECTS: Project[] = [
     categoryLabel: 'Utama',
     year: '2026',
     status: 'Aktif',
-    featured: true,
+    featured: false,
     role: 'Pembuat & teknisi',
     summary:
       'Proyek kewirausahaan kelas XII untuk membantu teman sekolah mengecek gejala kerusakan laptop, daftar servis, pantau progres, dan simpan kartu garansi 14 hari.',

@@ -263,6 +263,28 @@ export const EXPERIENCES_EN: Record<string, Partial<ExperienceItem>> = {
 };
 
 export const PROJECTS_EN: Record<string, Partial<Project>> = {
+  agentgate: {
+    subtitle: 'Open-source multi-tenant MCP security gateway (Learning project)',
+    categoryLabel: 'Backend & Security',
+    role: 'Creator & Developer (Learning project)',
+    summary:
+      'Open-source MIT prototype exploring security guardrails for Model Context Protocol (MCP) tool calls in TypeScript, Node.js 22, and React 19. Local runtime still uses node:sqlite.',
+    challenge:
+      'AI agents calling external tools need guardrails against secret leakage, unreviewed destructive actions, and SSRF requests to private networks.',
+    solution: [
+      'Built a 5-stage interception pipeline: 5-role fail-closed RBAC, token-bucket rate limiting, DLP redaction (including Indonesian NIK), declarative policies, and HITL approval queue.',
+      'Added an AES-256-GCM Secret Vault, SHA-256 hash-chain audit logs, v1.1 HTTP upstream proxy with SSRF blocking, and a PostgreSQL 16 FORCE RLS helper.',
+      'Shipped a 10-view React 19 control plane verified with 18/18 passing automated tests (node:test).',
+    ],
+    outcomes: [
+      { label: 'Tests', value: '18/18 pass' },
+      { label: 'License', value: 'MIT (Public)' },
+      { label: 'p50 dry-run', value: '0.676 ms*' },
+    ],
+    links: [
+      { label: 'GitHub repo (MIT)', url: 'https://github.com/JexyDev/agentgate', kind: 'github' },
+    ],
+  },
   berseka: {
     subtitle: 'Smart waste sorting & KKN field governance platform (Team project)',
     categoryLabel: 'Flagship',
