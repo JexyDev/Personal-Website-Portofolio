@@ -199,7 +199,10 @@
   <body>
     <div class="toolbar">
       <a href="/">← Kembali ke Portofolio</a>
-      <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a href="/cv-jeremy-en.html">English Version</a>
+        <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+      </div>
     </div>
 
     <main class="page">
@@ -257,10 +260,17 @@
         <h2>Proyek Pilihan</h2>
         <div class="item">
           <div class="item-head">
-            <span class="item-title">BERSEKA (berseka.id)</span>
-            <span class="item-date">TypeScript · React 19 · Prisma · PostgreSQL · Redis</span>
+            <span class="item-title">AgentGate v1.2.0 (Open-Source MIT)</span>
+            <span class="item-date">TypeScript · Node.js 22 · React 19 · PostgreSQL 16 RLS</span>
           </div>
-          <p class="item-sub">Platform pengelolaan sampah pintar kota &amp; monitoring KKN Tematik produksi live.</p>
+          <p class="item-sub">Gateway keamanan MCP multi-tenant (proyek belajar): pipeline 5 tahap, AES-256-GCM vault, SHA-256 audit chain, proxy HTTP anti-SSRF IPv4/IPv6, dan 23/23 tes otomatis lulus.</p>
+        </div>
+        <div class="item">
+          <div class="item-head">
+            <span class="item-title">BERSEKA (berseka.id)</span>
+            <span class="item-date">TypeScript · React · Prisma · PostgreSQL · Redis</span>
+          </div>
+          <p class="item-sub">Platform pengelolaan sampah pintar kota &amp; monitoring KKN Tematik (proyek tim, repo privat).</p>
         </div>
         <div class="item">
           <div class="item-head">
