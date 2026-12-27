@@ -96,6 +96,7 @@ export const PROFILE_TEXT_EN = {
     'Good software is simple to use, clearly structured under the hood, and honest about its trade-offs and limitations.',
   intro:
     'Hi, I am Jeremy. I enjoy building practical, well-documented web and mobile apps. From July to December 2026, I completed a 6-month Full-Stack Developer internship at PT. Makerindo Prima Solusi (Bandung), contributing to berseka.id and Bitanic.',
+  cvPath: '/cv-jeremy-en.html',
 };
 
 export const PROOF_STATS_EN: Record<
@@ -273,13 +274,13 @@ export const PROJECTS_EN: Record<string, Partial<Project>> = {
       'AI agents calling external tools need guardrails against secret leakage, unreviewed destructive actions, and SSRF requests to private networks.',
     solution: [
       'Built a 5-stage interception pipeline: 5-role fail-closed RBAC, token-bucket rate limiting, DLP redaction (including Indonesian NIK), declarative policies, and HITL approval queue.',
-      'Added an AES-256-GCM Secret Vault, SHA-256 hash-chain audit logs, v1.1 HTTP upstream proxy with SSRF blocking, and a PostgreSQL 16 FORCE RLS helper.',
-      'Shipped a 10-view React 19 control plane verified with 18/18 passing automated tests (node:test).',
+      'Added an AES-256-GCM Secret Vault, SHA-256 hash-chain audit logs, HTTP upstream proxy with v1.1.1 SSRF hardening (IPv6, CGNAT, .local/.internal), and a PostgreSQL 16 FORCE RLS helper.',
+      'Shipped v1.2.0 full CRUD UI/API parity and paused-server enforcement across a 10-view React 19 control plane, verified with 23/23 passing automated tests across 10 suites (node:test).',
     ],
     outcomes: [
-      { label: 'Tests', value: '18/18 pass' },
+      { label: 'Tests', value: '23/23 pass' },
       { label: 'License', value: 'MIT (Public)' },
-      { label: 'p50 dry-run', value: '0.676 ms*' },
+      { label: 'p50 dry-run', value: '0.492 ms*' },
     ],
     links: [
       { label: 'GitHub repo (MIT)', url: 'https://github.com/JexyDev/agentgate', kind: 'github' },

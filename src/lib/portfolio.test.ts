@@ -71,6 +71,8 @@ test('all certificates have unique ids, Indonesian categories, and existing prev
 
 test('og-image exists and profile portrait/bass images are valid local files', () => {
   assert.ok(existsSync(path.join(PUBLIC_DIR, 'og-image.png')), 'Missing public/og-image.png');
+  assert.ok(existsSync(path.join(PUBLIC_DIR, 'cv-jeremy.html')), 'Missing public/cv-jeremy.html');
+  assert.ok(existsSync(path.join(PUBLIC_DIR, 'cv-jeremy-en.html')), 'Missing public/cv-jeremy-en.html');
   for (const asset of [PROFILE.portrait, PROFILE.signature, PROFILE.bassPhoto]) {
     assert.ok(existsSync(path.join(PUBLIC_DIR, asset.replace(/^\//, ''))), `Missing ${asset}`);
   }
