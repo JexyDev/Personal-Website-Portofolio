@@ -2,6 +2,37 @@ import type { Project } from '../types/portfolio.ts';
 
 export const PROJECTS: Project[] = [
   {
+    id: 'skillguard',
+    title: 'SkillGuard v1.0.1',
+    subtitle: 'Scanner keamanan statis zero-dependency untuk AI agent skills & konfigurasi MCP',
+    category: 'iot-backend',
+    categoryLabel: 'Backend & Security',
+    year: '2026',
+    status: 'Aktif',
+    featured: true,
+    role: 'Pembuat & pengembang (open-source)',
+    summary:
+      'CLI dan GitHub Action open-source (MIT) tanpa dependency runtime untuk memindai risiko prompt injection, secret bocor, eksekusi shell berbahaya, dan celah supply-chain mcp.json sebelum instalasi.',
+    challenge:
+      'Tim developer yang memasang SKILL.md, hook agen AI, atau server MCP pihak ketiga rentan terhadap instruksi tersembunyi, Trojan Source Unicode, serta paket npx tanpa pin versi.',
+    solution: [
+      'Menyusun 30 aturan deteksi lintas 7 kategori (prompt injection dengan guard negasi/HTTP route, Unicode stealth, shell exec, secrets, exfiltration, MCP config, dan hygiene SKILL.md).',
+      'Mengeluarkan laporan text, JSON, Markdown, dan SARIF 2.1.0 untuk integrasi langsung dengan GitHub Code Scanning serta composite action.yml.',
+      'Terverifikasi dengan 16/16 tes otomatis (6 suites), self-scan 0/100, serta pemindaian 72 file AgentGate 0/100 di GitHub Actions CI.',
+    ],
+    outcomes: [
+      { label: 'Aturan deteksi', value: '30 aturan / 7 kategori' },
+      { label: 'Tes otomatis', value: '16/16 lulus' },
+      { label: 'Runtime deps', value: '0 dependency' },
+    ],
+    stack: ['TypeScript', 'Node.js 22', 'SARIF 2.1.0', 'GitHub Actions'],
+    visualKind: 'image',
+    links: [
+      { label: 'Repo GitHub (MIT)', url: 'https://github.com/JexyDev/skillguard', kind: 'github' },
+      { label: 'Release v1.0.1', url: 'https://github.com/JexyDev/skillguard/releases/tag/v1.0.1', kind: 'github' },
+    ],
+  },
+  {
     id: 'agentgate',
     title: 'AgentGate v1.4.0',
     subtitle: 'Gateway keamanan multi-tenant open-source untuk tool call MCP',
