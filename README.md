@@ -33,3 +33,7 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+## License
+
+MIT License — see [LICENSE](LICENSE).

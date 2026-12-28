@@ -3,7 +3,7 @@ import type { Project } from '../types/portfolio.ts';
 export const PROJECTS: Project[] = [
   {
     id: 'agentgate',
-    title: 'AgentGate v1.2.0',
+    title: 'AgentGate v1.4.0',
     subtitle: 'Gateway keamanan multi-tenant open-source untuk tool call MCP',
     category: 'iot-backend',
     categoryLabel: 'Backend & Security',
@@ -16,14 +16,14 @@ export const PROJECTS: Project[] = [
     challenge:
       'Saat mempelajari agen AI berbasis MCP, dibutuhkan guardrail agar agen tidak membocorkan secret ke log, menjalankan aksi berisiko tanpa review, atau mengakses IP privat.',
     solution: [
-      'Membangun pipeline intersepsi 5 tahap: RBAC 5 peran, token-bucket rate limiter, pemindai DLP (termasuk NIK Indonesia), policy engine, dan antrean persetujuan HITL.',
-      'Menambahkan AES-256-GCM Secret Vault, audit log hash-chain SHA-256, proxy HTTP upstream dengan hardening SSRF v1.1.1 (IPv6, CGNAT, .local/.internal), dan helper PostgreSQL 16 FORCE RLS.',
-      'Merilis paritas CRUD UI/API penuh v1.2.0 dengan 10 halaman control plane (React 19 + Tailwind CSS 4) serta 23/23 tes otomatis lulus di 10 suites (node:test).',
+      'Membangun pipeline intersepsi 5 tahap: RBAC 5 peran, token-bucket rate limiter, pemindai DLP (termasuk NIK Indonesia & deteksi token high-entropy), policy engine dengan cache per-tenant, dan antrean persetujuan HITL.',
+      'Menambahkan AES-256-GCM Secret Vault, audit log hash-chain SHA-256, proxy HTTP upstream dengan hardening SSRF v1.1.1 (IPv6, CGNAT, .local/.internal), Idempotency-Key persisten, dan helper PostgreSQL 16 FORCE RLS.',
+      'Merilis v1.4.0 dengan refactor modular SRP (router/repository), paritas CRUD UI/API penuh di 10 halaman control plane (React 19 + Tailwind CSS 4), serta 27/27 tes otomatis lulus di 11 suites (node:test).',
     ],
     outcomes: [
-      { label: 'Tes otomatis', value: '23/23 lulus' },
+      { label: 'Tes otomatis', value: '27/27 lulus' },
       { label: 'Lisensi', value: 'MIT (Publik)' },
-      { label: 'Latensi p50', value: '0,492 ms*' },
+      { label: 'Latensi p50', value: '0,291 ms*' },
     ],
     stack: ['TypeScript', 'Node.js 22', 'React 19', 'PostgreSQL 16', 'Docker', 'Zod'],
     visualKind: 'image',

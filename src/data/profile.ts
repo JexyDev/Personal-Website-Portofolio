@@ -87,7 +87,7 @@ export const PROOF_STATS: HighlightStat[] = [
     unit: 'proyek',
     label: 'Karya terdokumentasi',
     detail: 'Web, security, mobile, IoT & 3D',
-    note: 'Mulai dari open-source AgentGate v1.2.0 (MIT), aplikasi tim berseka.id & Bitanic, proyek sekolah JerrTech, Flutter, hingga eksperimen 3D.',
+    note: 'Mulai dari open-source AgentGate v1.4.0 (MIT), aplikasi tim berseka.id & Bitanic, proyek sekolah JerrTech, Flutter, hingga eksperimen 3D.',
     actionLabel: 'Lihat semua proyek',
     actionKind: 'route',
     actionTarget: '/projects',

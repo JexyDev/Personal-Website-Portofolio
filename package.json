@@ -3,6 +3,7 @@
   "private": true,
   "version": "2.0.0",
   "description": "Interactive engineering portfolio of Jeremy Darrell Andreas (JexyDev) — Full-Stack Software Engineer.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -273,14 +273,14 @@ export const PROJECTS_EN: Record<string, Partial<Project>> = {
     challenge:
       'AI agents calling external tools need guardrails against secret leakage, unreviewed destructive actions, and SSRF requests to private networks.',
     solution: [
-      'Built a 5-stage interception pipeline: 5-role fail-closed RBAC, token-bucket rate limiting, DLP redaction (including Indonesian NIK), declarative policies, and HITL approval queue.',
-      'Added an AES-256-GCM Secret Vault, SHA-256 hash-chain audit logs, HTTP upstream proxy with v1.1.1 SSRF hardening (IPv6, CGNAT, .local/.internal), and a PostgreSQL 16 FORCE RLS helper.',
-      'Shipped v1.2.0 full CRUD UI/API parity and paused-server enforcement across a 10-view React 19 control plane, verified with 23/23 passing automated tests across 10 suites (node:test).',
+      'Built a 5-stage interception pipeline: 5-role fail-closed RBAC, token-bucket rate limiting, DLP redaction (including Indonesian NIK & Shannon-entropy token detection), cached declarative policies, and HITL approval queue.',
+      'Added an AES-256-GCM Secret Vault, SHA-256 hash-chain audit logs, HTTP upstream proxy with v1.1.1 SSRF hardening (IPv6, CGNAT, .local/.internal), persistent Idempotency-Key replay, and a PostgreSQL 16 FORCE RLS helper.',
+      'Shipped v1.4.0 modular SRP refactor and full CRUD UI/API parity across a 10-view React 19 control plane, verified with 27/27 passing automated tests across 11 suites (node:test).',
     ],
     outcomes: [
-      { label: 'Tests', value: '23/23 pass' },
+      { label: 'Tests', value: '27/27 pass' },
       { label: 'License', value: 'MIT (Public)' },
-      { label: 'p50 dry-run', value: '0.492 ms*' },
+      { label: 'p50 dry-run', value: '0.291 ms*' },
     ],
     links: [
       { label: 'GitHub repo (MIT)', url: 'https://github.com/JexyDev/agentgate', kind: 'github' },
