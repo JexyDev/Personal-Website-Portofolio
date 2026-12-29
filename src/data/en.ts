@@ -265,26 +265,26 @@ export const EXPERIENCES_EN: Record<string, Partial<ExperienceItem>> = {
 
 export const PROJECTS_EN: Record<string, Partial<Project>> = {
   skillguard: {
-    subtitle: 'Zero-dependency static security scanner for AI agent skills & MCP configs',
+    subtitle: 'Zero-dependency static security scanner for AI agent skills, MCP & GitHub Actions',
     categoryLabel: 'Backend & Security',
     role: 'Creator & Maintainer (Open-Source)',
     summary:
-      'Open-source MIT CLI and composite GitHub Action with zero runtime dependencies for scanning SKILL.md packs, agent hooks, and mcp.json configs before installation.',
+      'Open-source MIT CLI and composite GitHub Action with zero runtime dependencies for scanning SKILL.md packs, agent hooks, mcp.json configs, and GitHub Actions workflows before installation.',
     challenge:
-      'Engineering teams installing third-party AI agent skills and MCP servers face prompt-injection smuggling, Trojan Source Unicode tricks, hardcoded secrets, and unpinned npx supply-chain drift.',
+      'Engineering teams installing third-party AI agent skills and MCP servers face prompt-injection smuggling, Trojan Source Unicode tricks, hardcoded secrets, unpinned npx drift, and risky CI/CD workflows.',
     solution: [
-      'Engineered 30 detection rules across 7 categories (prompt injection with negation/HTTP-route guards, Unicode stealth, shell exec, secrets, data exfiltration, MCP supply-chain, and SKILL.md hygiene).',
+      'Engineered 35 detection rules across 8 categories (prompt injection with negation/HTTP-route guards, Unicode stealth, shell exec, secrets, data exfiltration, MCP supply-chain, GitHub Actions CI/CD, and SKILL.md hygiene).',
       'Built deterministic text, JSON, Markdown, and SARIF 2.1.0 reporters plus a reusable GitHub Action (action.yml) for CI gating.',
-      'Verified with 16/16 passing tests across 6 suites, 0/100 self-scan, and 0/100 scan across 72 AgentGate files in GitHub Actions CI.',
+      'Verified with 21/21 passing tests across 7 suites, 0/100 self-scan, and automated AgentGate CI integration.',
     ],
     outcomes: [
-      { label: 'Rules', value: '30 / 7 categories' },
-      { label: 'Tests', value: '16/16 pass' },
+      { label: 'Rules', value: '35 / 8 categories' },
+      { label: 'Tests', value: '21/21 pass' },
       { label: 'Runtime deps', value: '0 deps' },
     ],
     links: [
       { label: 'GitHub repo (MIT)', url: 'https://github.com/JexyDev/skillguard', kind: 'github' },
-      { label: 'Release v1.0.1', url: 'https://github.com/JexyDev/skillguard/releases/tag/v1.0.1', kind: 'github' },
+      { label: 'Release v1.1.0', url: 'https://github.com/JexyDev/skillguard/releases/tag/v1.1.0', kind: 'github' },
     ],
   },
   agentgate: {
